@@ -44,6 +44,8 @@ def pow_iterative(number, degree):
 def pow_recursive(number, degree):
     """Возводит число в степень рекурсивно.
 
+    Сложность: O(log |degree|) по времени, O(log |degree|) стека.
+
     Args:
         number: Основание степени.
         degree: Показатель степени (целое число).
@@ -63,14 +65,11 @@ def pow_recursive(number, degree):
         raise InvalidExponentError(
             "Ноль нельзя возвести в отрицательную степень"
         )
-
     if degree < 0:
         positive = pow_recursive(number, -degree)
         return 1 / positive
-
     if degree == 0:
         return 1
-
     half = pow_recursive(number, degree // 2)
     if degree % 2 == 0:
         return half * half
