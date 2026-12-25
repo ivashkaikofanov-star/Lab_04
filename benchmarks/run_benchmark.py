@@ -4,8 +4,11 @@ import csv
 import time
 
 from algorithms.generators import (
-    gen_many_duplicates, gen_nearly_sorted,
-    gen_random, gen_reversed, gen_sorted,
+    gen_many_duplicates,
+    gen_nearly_sorted,
+    gen_random,
+    gen_reversed,
+    gen_sorted,
 )
 from algorithms.sorting import insertion_sort, quick_sort
 

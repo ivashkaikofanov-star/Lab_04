@@ -29,7 +29,7 @@ def test_size(func, n):
 @pytest.mark.parametrize("func", GENERATORS)
 def test_seed_reproducible(func):
     """Одинаковый seed даёт одинаковый результат."""
-    assert func(67, seed=1317) == func(67, seed=1337)
+    assert func(67, seed=1017) == func(67, seed=1017)
 
 
 @pytest.mark.parametrize("func", [gen_random, gen_many_duplicates])
