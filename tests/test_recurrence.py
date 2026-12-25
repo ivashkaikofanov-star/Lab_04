@@ -119,25 +119,25 @@ def test_pow_recursive_invalid_degree(bad_degree):
 
 
 def test_pow_iterative_zero_negative():
-    """0 в отрицательной степени — ошибка."""
+    """0 в отрицательной степени - ошибка."""
     with pytest.raises(InvalidExponentError):
         pow_iterative(0, -1)
 
 
 def test_pow_recursive_zero_negative():
-    """0 в отрицательной степени — ошибка."""
+    """0 в отрицательной степени - ошибка."""
     with pytest.raises(InvalidExponentError):
         pow_recursive(0, -1)
 
 
 def test_pow_iterative_zero_negative_numb():
-    """0 в степени −7 — это ошибка."""
+    """0 в степени -7 - это ошибка."""
     with pytest.raises(InvalidExponentError):
         pow_iterative(0, -7)
 
 
 def test_pow_recursive_zero_negative_numb():
-    """0 в степени −7 — это ошибка."""
+    """0 в степени -7 - это ошибка."""
     with pytest.raises(InvalidExponentError):
         pow_recursive(0, -7)
 
@@ -191,12 +191,12 @@ def test_pow_recursive_deep():
 
 
 def ttest_pow_iterative_int():
-    """Для неотрицательных степеней результат — int."""
+    """Для неотрицательных степеней результат - int."""
     assert isinstance(pow_iterative(2, 10), int)
     assert isinstance(pow_recursive(2, 10), int)
 
 
 def test_pow_iterative_float():
-    """Для отрицательных степеней результат — float."""
+    """Для отрицательных степеней результат - float."""
     assert isinstance(pow_iterative(2, -3), float)
     assert isinstance(pow_recursive(2, -3), float)

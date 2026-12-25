@@ -10,13 +10,13 @@ from algorithms.sorting import insertion_sort, quick_sort
 
 @pytest.mark.parametrize("func", [insertion_sort, quick_sort])
 def test_sort_empty(func):
-    """Пустой список — возвращается пустой список."""
+    """Пустой список - возвращается пустой список."""
     assert func([]) == []
 
 
 @pytest.mark.parametrize("func", [insertion_sort, quick_sort])
 def test_sort_single(func):
-    """Один элемент — возвращается он же."""
+    """Один элемент - возвращается он же."""
     assert func([67]) == [67]
     assert func([-1337]) == [-1337]
     assert func([0]) == [0]
@@ -73,28 +73,28 @@ def test_sort_no_mutate(func):
 
 @pytest.mark.parametrize("func", [insertion_sort, quick_sort])
 def test_sort_invalid_mixed(func):
-    """Смесь чисел и строк — InvalidTypeError."""
+    """Смесь чисел и строк - InvalidTypeError."""
     with pytest.raises(InvalidTypeError):
         func([1, "два", 3])
 
 
 @pytest.mark.parametrize("func", [insertion_sort, quick_sort])
 def test_sort_invalid_bool(func):
-    """bool среди чисел — InvalidTypeError."""
+    """bool среди чисел - InvalidTypeError."""
     with pytest.raises(InvalidTypeError):
         func([1, True, 3])
 
 
 @pytest.mark.parametrize("func", [insertion_sort, quick_sort])
 def test_sort_int_float(func):
-    """int и float вместе — допустимо (оба числа)."""
+    """int и float вместе - допустимо (оба числа)."""
     data = [3, 1.5, 2, 0.5, 42, -7.7]
     assert func(data) == sorted(data)
 
 
 @pytest.mark.parametrize("func", [insertion_sort, quick_sort])
 def test_sort_strings(func):
-    """Строки одного типа — допустимо, сортируются лексикографически."""
+    """Строки одного типа - допустимо, сортируются лексикографически."""
     data = ["banana", "apple", "cherry", "date"]
     assert func(data) == sorted(data)
 
