@@ -81,24 +81,27 @@ def quick_sort(items, seed=None):
 
 
 def quick_sort_inplace(arr, low, high, rng):
-    """Сортирует часть списка arr[low..high] на месте.
+    """Сортирует часть списка arr[low:high+1] на месте.
 
     Args:
-        arr: Список, который сортируется.
-        low: Нижняя граница диапазона (включительно).
-        high: Верхняя граница диапазона (включительно).
+        arr: Список для сортировки.
+        low: Нижняя граница (включительно).
+        high: Верхняя граница (включительно).
         rng: Генератор случайных чисел для выбора pivot.
     """
-    if low >= high:
-        return
-    pivot_index = rng.randint(low, high)
-    arr[low], arr[pivot_index] = (arr[pivot_index], arr[low])
-    pivot = arr[low]
-    i = low
-    for j in range(low + 1, high + 1):
-        if arr[j] < pivot:
-            i += 1
-            arr[i], arr[j] = (arr[j], arr[i])
-    arr[low], arr[i] = (arr[i], arr[low])
-    quick_sort_inplace(arr, low, i - 1, rng)
-    quick_sort_inplace(arr, i + 1, high, rng)
+    while low < high:
+        pivot_index = rng.randint(low, high)
+        arr[low], arr[pivot_index] = arr[pivot_index], arr[low]
+        pivot = arr[low]
+        i = low
+        for j in range(low + 1, high + 1):
+            if arr[j] < pivot:
+                i += 1
+                arr[i], arr[j] = arr[j], arr[i]
+        arr[low], arr[i] = arr[i], arr[low]
+        if i - low < high - i:
+            quick_sort_inplace(arr, low, i - 1, rng)
+            low = i + 1
+        else:
+            quick_sort_inplace(arr, i + 1, high, rng)
+            high = i - 1
