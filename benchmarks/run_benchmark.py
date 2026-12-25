@@ -4,11 +4,8 @@ import csv
 import time
 
 from algorithms.generators import (
-    gen_many_duplicates,
-    gen_nearly_sorted,
-    gen_random,
-    gen_reversed,
-    gen_sorted,
+    gen_many_duplicates, gen_nearly_sorted,
+    gen_random, gen_reversed, gen_sorted,
 )
 from algorithms.sorting import insertion_sort, quick_sort
 
@@ -16,16 +13,11 @@ SIZES = [100, 1000, 10000]
 REPEATS = 5
 SEED = 1981
 GENERATORS = {
-    "random": gen_random,
-    "sorted": gen_sorted,
-    "reversed": gen_reversed,
-    "nearly_sorted": gen_nearly_sorted,
+    "random": gen_random, "sorted": gen_sorted,
+    "reversed": gen_reversed, "nearly_sorted": gen_nearly_sorted,
     "many_duplicates": gen_many_duplicates,
 }
-SORTS = {
-    "insertion_sort": insertion_sort,
-    "quick_sort": quick_sort,
-}
+SORTS = {"insertion_sort": insertion_sort, "quick_sort": quick_sort,}
 
 
 def measure(sort_func, data):
