@@ -11,3 +11,7 @@ class QueueEmptyError(AlgorithmError):
 
 class InvalidExponentError(AlgorithmError):
     """Недопустимый показатель степени."""
+
+
+class InvalidTypeError(AlgorithmError):
+    """Недопустимый тип элементов для операции."""
